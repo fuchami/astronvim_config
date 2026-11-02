@@ -9,6 +9,11 @@ return {
       file_types = { "markdown", "markdown.mdx" },
       preset = "obsidian",
       render_modes = { "n", "c", "t" },
+      code = {
+        disable = {
+          "mermaid",
+        },
+      },
       html = {
         comment = {
           conceal = false,
