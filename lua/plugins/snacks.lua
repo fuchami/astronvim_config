@@ -28,7 +28,7 @@ return {
     image = {
       enabled = true,
       doc = {
-        enabled = true,
+        enabled = false,
         max_height = 500,
       },
     },
@@ -38,6 +38,12 @@ return {
     },
   },
   keys = {
+    {
+      "<leader>mh",
+      function() require("snacks").image.hover() end,
+      ft = { "markdown", "markdown.mdx" },
+      desc = "Preview image under cursor",
+    },
     { "<leader>gi", function() require("snacks").picker.gh_issue() end, desc = "GitHub Issues (open)" },
     {
       "<leader>gp",
