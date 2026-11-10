@@ -3,11 +3,40 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+-- herdrはOSC 52の貼り付け(読み取り)に応答しないため、標準のOSC 52 pasteでは`p`が約10秒固まる
+-- copy専用providerにして読み取りは内部レジスタで代用する
+-- (`opt.clipboard`はAstroCoreが遅延適用するためprovider初期化と競合しない)
+local herdr_opts = {}
+if vim.env.HERDR_ENV == "1" then
+  local osc52 = require "vim.ui.clipboard.osc52"
+
+  local function paste_register() return { vim.fn.getreg('"', 1, true), vim.fn.getregtype '"' } end
+
+  herdr_opts = {
+    options = {
+      opt = { clipboard = "unnamedplus" },
+      g = {
+        clipboard = {
+          name = "osc52-copy-only",
+          copy = {
+            ["+"] = osc52.copy "+",
+            ["*"] = osc52.copy "*",
+          },
+          paste = {
+            ["+"] = paste_register,
+            ["*"] = paste_register,
+          },
+        },
+      },
+    },
+  }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
   ---@type AstroCoreOpts
-  opts = {
+  opts = vim.tbl_deep_extend("force", {
     -- Configure core features of AstroNvim
     features = {
       large_buf = { size = 1024 * 256, lines = 10000 }, -- set global limits for large files for disabling features like treesitter
@@ -83,5 +112,5 @@ return {
         ["<Leader>h"] = { desc = "󰳆 herdr" },
       },
     },
-  },
+  }, herdr_opts),
 }
