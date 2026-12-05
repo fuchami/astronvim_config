@@ -6,6 +6,12 @@ return {
     "baggiponte/rex-navigator.nvim",
     main = "rex-navigator",
     lazy = false,
-    opts = {},
+    config = function()
+      -- shortcut: Rex 1.0.1はREX_SESSIONをexportしない(旧Betaのみ)。上流PR #16マージで不要になる
+      if (vim.env.REX_SESSION or "") == "" and (vim.env.REX_BLOCK or "") ~= "" then
+        vim.env.REX_SESSION = vim.env.REX_BLOCK
+      end
+      require("rex-navigator").setup {}
+    end,
   },
 }
