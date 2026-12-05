@@ -16,5 +16,5 @@
 ## 変更時の注意
 
 - `lazy-lock.json` は追跡対象。プラグイン spec を変更したら Neovim 内で `:Lazy update` を実行し、ロックファイルも確認する。
-- `lua/plugins/herdr.lua` は `HERDR_ENV=1` のときだけ有効。関連機能を確認する場合は herdr 環境と `herdr` CLI が必要で、通常の Neovim 起動では読み込まれない。
+- `lua/plugins/rex.lua` は rex-navigator.nvim（Neovim⇔Rex の `C-h/j/k/l` ペイン移動連動）。Rex 側の設定 (`~/.config/rex/init.lua` が rex-navigator の Rex 半分を dofile) と対で動くため、片方だけ変えない。
 - `snippets/` は VS Code 形式 JSON。`snippets/package.json` で登録され、`lua/plugins/luasnip.lua` の LuaSnip ローダーが読み込む。
