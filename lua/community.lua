@@ -32,6 +32,9 @@ return {
   { import = "astrocommunity.pack.toml", enabled = true },
   { import = "astrocommunity.pack.json", enabled = true },
 
+  -- split-and-window
+  { import = "astrocommunity.split-and-window.smart-splits-backend-rex" },
+
   -- scrolling
   { import = "astrocommunity.scrolling.nvim-scrollbar" },
 
