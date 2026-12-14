@@ -68,10 +68,10 @@ return {
         ["<C-w>x"] = { "<C-w>c", desc = "Close Window" },
 
         -- resize
-        ["<C-A-l>"] = { ":vertical resize +2<CR>" },
-        ["<C-A-h>"] = { ":vertical resize -2<CR>" },
-        ["<C-A-j>"] = { ":resize -2<CR>" },
-        ["<C-A-k>"] = { ":resize +2<CR>" },
+        ["<C-A-h>"] = { function() require("smart-splits").resize_left() end, desc = "Resize split left" },
+        ["<C-A-j>"] = { function() require("smart-splits").resize_down() end, desc = "Resize split down" },
+        ["<C-A-k>"] = { function() require("smart-splits").resize_up() end, desc = "Resize split up" },
+        ["<C-A-l>"] = { function() require("smart-splits").resize_right() end, desc = "Resize split right" },
       },
     },
   },
