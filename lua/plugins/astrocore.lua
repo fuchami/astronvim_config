@@ -2,6 +2,29 @@
 -- Configuration documentation can be found with `:h astrocore`
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
+
+-- Rex などの端末は OSC 52 の読み取りに応答せず、p が最大 10 秒待つ。
+-- その環境では copy だけ OSC 52 にして、paste は内部レジスタで代用する。
+-- pbcopy がある macOS では Neovim 標準 provider（pbcopy/pbpaste）が使われる。
+local osc52_copy_only
+if vim.fn.executable "pbcopy" == 0 then
+  local osc52 = require "vim.ui.clipboard.osc52"
+
+  local function paste_register() return { vim.fn.getreg('"', 1, true), vim.fn.getregtype '"' } end
+
+  osc52_copy_only = {
+    name = "osc52-copy-only",
+    copy = {
+      ["+"] = osc52.copy "+",
+      ["*"] = osc52.copy "*",
+    },
+    paste = {
+      ["+"] = paste_register,
+      ["*"] = paste_register,
+    },
+  }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -39,7 +62,7 @@ return {
     -- vim options can be configured here
     options = {
       opt = { -- vim.opt.<key>
-        clipboard = "unnamedplus", -- y を + レジスタへ（OSC 52 で Rex クライアントに届く）
+        clipboard = "unnamedplus", -- y を + レジスタへ（copy は OSC 52 で Rex クライアントに届く）
         relativenumber = false, -- sets vim.opt.relativenumber
         number = true, -- sets vim.opt.number
         spell = false, -- sets vim.opt.spell
@@ -50,17 +73,7 @@ return {
         -- configure global vim variables (vim.g)
         -- NOTE: `mapleader` and `maplocalleader` must be set in the AstroNvim opts or before `lazy.setup`
         -- This can be found in the `lua/lazy_setup.lua` file
-        clipboard = {
-          name = "OSC 52",
-          copy = {
-            ["+"] = require("vim.ui.clipboard.osc52").copy "+",
-            ["*"] = require("vim.ui.clipboard.osc52").copy "*",
-          },
-          paste = {
-            ["+"] = require("vim.ui.clipboard.osc52").paste "+",
-            ["*"] = require("vim.ui.clipboard.osc52").paste "*",
-          },
-        },
+        clipboard = osc52_copy_only,
       },
     },
 
